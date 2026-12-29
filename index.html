@@ -5,12 +5,13 @@
 <style>
 html{background:#04050c}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#04050c;color:#fbf4e6;font:600 17px/1.5 "Hiragino Mincho ProN","Yu Mincho",serif}
 form{width:min(300px,80vw);display:grid;gap:18px;text-align:center}[hidden]{display:none!important}
+img{justify-self:center;border-radius:24px;margin-bottom:10px}
 label{font-size:20px;letter-spacing:.3em;text-indent:.3em}
 input{height:52px;border:0;border-bottom:1px solid #fbf4e6b0;border-radius:0;background:none;color:inherit;font:600 20px/1 ui-monospace,Menlo,monospace;text-align:center;outline-offset:4px}
 button{height:56px;border:0;border-radius:99px;background:linear-gradient(#ffeec2,#f3c97c);color:#1a1410;font:800 19px/1 "Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.2em;text-indent:.2em}button:disabled{opacity:.5}
 p{white-space:pre-line;margin:0;min-height:1.5em;font-size:15px;color:#ffd896}
 </style></head><body>
-<form hidden><label for="w">合言葉</label><input id="w" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required><button>ひらく</button><p role="status"></p></form>
+<form hidden><img src="icon5.png" width="104" height="104" alt="展開ボード"><label for="w">合言葉</label><input id="w" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required><button>ひらく</button><p role="status"></p></form>
 <script>
 // 中身（app.bin）は暗号。合言葉から作った鍵でだけ開く。一度開けた端末は鍵を覚え、次から聞かない
 (async()=>{
