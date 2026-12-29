@@ -1,5 +1,5 @@
 // 電波がなくても開けるように、最後に開いた版を端末に置く。つながるときは、いつも新しい版
-const C='kb-1',MINE=['./','app.bin','icon.png'],FONT=['fonts.googleapis.com','fonts.gstatic.com'];
+const C='kb-1',MINE=['./','app.bin','icon5.png'],FONT=['fonts.googleapis.com','fonts.gstatic.com'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(MINE)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
