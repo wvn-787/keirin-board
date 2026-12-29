@@ -4,11 +4,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="展開ボード"><meta name="theme-color" content="#04050c"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <style>
 html{background:#04050c}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#04050c;color:#fbf4e6;font:600 17px/1.5 "Hiragino Mincho ProN","Yu Mincho",serif}
-form{width:min(300px,80vw);display:grid;gap:18px;text-align:center}form[hidden]{display:none}
+form{width:min(300px,80vw);display:grid;gap:18px;text-align:center}[hidden]{display:none!important}
 label{font-size:20px;letter-spacing:.3em;text-indent:.3em}
 input{height:52px;border:0;border-bottom:1px solid #fbf4e6b0;border-radius:0;background:none;color:inherit;font:600 20px/1 ui-monospace,Menlo,monospace;text-align:center;outline-offset:4px}
 button{height:56px;border:0;border-radius:99px;background:linear-gradient(#ffeec2,#f3c97c);color:#1a1410;font:800 19px/1 "Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.2em;text-indent:.2em}button:disabled{opacity:.5}
-p{margin:0;min-height:1.5em;font-size:15px;color:#ffd896}
+p{white-space:pre-line;margin:0;min-height:1.5em;font-size:15px;color:#ffd896}
 </style></head><body>
 <form hidden><label for="w">合言葉</label><input id="w" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required><button>ひらく</button><p role="status"></p></form>
 <script>
@@ -19,7 +19,9 @@ p{margin:0;min-height:1.5em;font-size:15px;color:#ffd896}
   const make=async(w,salt)=>c.exportKey('raw',await c.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:600000},await c.importKey('raw',new TextEncoder().encode(w),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},true,['decrypt']));
   const open=async(raw,d)=>new TextDecoder().decode(await c.decrypt({name:'AES-GCM',iv:d.slice(16,28)},await c.importKey('raw',raw,'AES-GCM',false,['decrypt']),d.slice(28)));
   const show=h=>{document.open();document.write(h);document.close()};
+  navigator.serviceWorker?.register('sw.js').catch(()=>{});
   let had=null;try{had=localStorage.getItem(KEY)}catch{}
+  if(had&&!await got.catch(()=>0)){f.hidden=false;for(const e of [i,document.querySelector('label')])e.hidden=true;i.required=false;b.textContent='もう一度';say('つながりません。\n電波を確かめてください。');f.onsubmit=e=>{e.preventDefault();location.reload()};return}
   if(had)try{const h=await open(Uint8Array.from(atob(had),x=>x.charCodeAt(0)),await got);show(h);return}catch{}
   f.hidden=false;
   f.onsubmit=async e=>{e.preventDefault();b.disabled=true;say('');
